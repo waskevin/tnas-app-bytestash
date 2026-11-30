@@ -4,3 +4,10 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      ALLOW_NEW_ACCOUNTS: ${ALLOW_NEW_ACCOUNTS:-true}
+      TOKEN_EXPIRY: ${TOKEN_EXPIRY:-24h}
+      DEBUG: ${DEBUG:-false}
+    ports:
+      - "10060:5000"
+    volumes:
+      - ./snippets:/data/snippets
